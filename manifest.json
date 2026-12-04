@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "languages": [
+    "ru"
+  ],
+  "default_language": "ru",
+  "cards": 150,
+  "bibliography_entries": 88,
+  "sha256": {
+    "data/ru.json": "2acda034728732e76743743c4c6dfc39b23a42168bfc2115afaf05db6a1af8a7"
+  }
+}
