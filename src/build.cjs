@@ -35,13 +35,16 @@ const tex=new TeX({packages:AllPackages.filter(p=>!['noundefined','autoload','re
 const chtml=new CHTML({fontURL:'https://cdn.jsdelivr.net/npm/mathjax@3.2.1/es5/output/chtml/fonts/woff-v2',adaptiveCSS:true,matchFontHeight:false});
 const doc=mathjax.document('',{InputJax:tex,OutputJax:chtml});
 const cache=Object.create(null);let count=0;
-const pattern=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
+const pattern=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\\begin\{((?:equation|multline|align|alignat|flalign|gather)\*?)\}[\s\S]*?\\end\{\3\}/g;
 function compile(s){
+  // Reject unprocessed TeX commands or delimiters in the prose outside math.
+  const prose=s.replace(pattern, "");
+  if(/\\(?:[a-zA-Z]+|[()[\]{}])/.test(prose))throw Error("Unprocessed TeX in text: "+prose.slice(0,800));
   for(const m of s.matchAll(pattern)){
     count++;
     if(Object.hasOwn(cache,m[0]))continue;
     tex.reset();
-    const out=adaptor.outerHTML(doc.convert(m[1]??m[2],{display:m[2]!==undefined,em:20,ex:10,containerWidth:1000}));
+    const out=adaptor.outerHTML(doc.convert(m[1]??m[2]??m[0],{display:m[1]===undefined,em:20,ex:10,containerWidth:1000}));
     if(/<mjx-merror\b|data-mjx-error=/.test(out))throw Error('TeX error: '+m[0]+' '+out.slice(0,500));
     // Explicit tags are displayed by MathJax. Remove duplicate equation IDs in separate cards.
     cache[m[0]]=out.replace(/\s+id="mjx-eqn:[^"]*"/g,'');
