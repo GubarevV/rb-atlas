@@ -26,7 +26,7 @@ const code=(v,t,s='')=>v==='Gr'?L.groupPrefix+' · '+t:v?'RB1'+v+(s?'.'+(D.navig
 const vName=v=>v?V[v]:L.generalResults;
 function anchor(url,body,attrs=''){return `<a href="${esc(url)}"${attrs?' '+attrs:''}>${body}</a>`}
 function external(url,label){try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))return '';}catch{return '';}return anchor(url,esc(label),'target="_blank" rel="noopener noreferrer"');}
-function lookup(v){return byId.get(String(v))||byNum.get(String(v));}
+function lookup(v){const k=String(v);return byId.get(k)||byNum.get(k)||((k==="337"||k==="S02")?byNum.get("495"):undefined);}
 function link(r,withTitle=true){return anchor(ref(r),esc(r.label)+(withTitle?' ('+inline(r.title,false)+')':''),'class="xref"');}
 // All markup is escaped first. Only the exact TeX expressions and existing entry references receive HTML markup.
 function plain(s,linkify=true){
