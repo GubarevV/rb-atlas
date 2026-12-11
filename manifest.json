@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
   "languages": [
-    "ru"
+    "ru",
+    "en"
   ],
   "default_language": "ru",
-  "cards": 150,
-  "bibliography_entries": 88,
+  "cards": 159,
+  "bibliography_entries": 95,
   "sha256": {
-    "data/ru.json": "2acda034728732e76743743c4c6dfc39b23a42168bfc2115afaf05db6a1af8a7"
+    "data/ru.json": "c67008b10dbf2f02c9e31aee9583bf5893c8f3341a092c45541600b7c58325b2",
+    "data/en.json": "fee38eaea7773bcf740bc4364f2d4f496fae9c27ee7ae35b3ecd0458942fb424"
   }
 }
